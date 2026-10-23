@@ -7,6 +7,7 @@ app/release/
 # Local machine config and signing secrets - never commit these
 local.properties
 keystore.properties
+admob.properties
 *.jks
 *.keystore
 *.pepk

@@ -1,0 +1,17 @@
+# Real AdMob identifiers. NOT for version control - copy this file to
+# admob.properties and fill it in. That file is gitignored.
+#
+# Create these in the AdMob console (https://apps.admob.com):
+#   1. Apps -> Add app -> Android -> link it to the Play listing
+#      for edu.acg.taxidodger. That gives you the app ID (contains a ~).
+#   2. Inside the app, Ad units -> Add ad unit, once as Interstitial and
+#      once as Banner. Each gives a unit ID (contains a /).
+#
+# Leave admob.properties absent, or any value blank, and the build falls back
+# to Google's public TEST ids. Test ads are safe to click; clicking your own
+# real ads will get the AdMob account suspended, so only fill this in when you
+# are ready to publish.
+
+#admobAppId=ca-app-pub-0000000000000000~0000000000
+#admobInterstitialUnitId=ca-app-pub-0000000000000000/0000000000
+#admobBannerUnitId=ca-app-pub-0000000000000000/0000000000

@@ -29,6 +29,10 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
+        // Start the ads SDK from the menu so an interstitial is already loaded
+        // by the time the player has finished a few runs.
+        Ads.init(this);
+
         // Find all necessary views in the layout
         CheckBox soundCheck = findViewById(R.id.sound_checkbox);
         EditText nameEdit = findViewById(R.id.name_text_edit);

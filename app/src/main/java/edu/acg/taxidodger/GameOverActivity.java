@@ -24,6 +24,11 @@ public class GameOverActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game_over);
 
+        // Reaching this screen means a run just ended - that is what the ad
+        // pacing counts.
+        Ads.init(this);
+        Ads.runFinished();
+
         // Relevant widgets and classes declared/initialized
         HighScores scores;
         Button playAgain = findViewById(R.id.play_again_button);
@@ -84,8 +89,15 @@ public class GameOverActivity extends AppCompatActivity {
             startActivity(Intent.createChooser(shareIntent, "Share via"));
         });
 
-        // This button restarts the game by creating a new game view and setting it as content view
-        playAgain.setOnClickListener(v -> {
+        // This button restarts the game by creating a new game view and setting it as content view.
+        // Any interstitial goes here rather than on arrival at this screen, so the
+        // player reads their score first and the new run only starts once the ad
+        // is gone - never behind it.
+        playAgain.setOnClickListener(v -> Ads.showThen(this, () -> {
+            // The ad can be dismissed after the activity has gone away.
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
             GameView gameView = new GameView(this);
             setContentView(gameView);
             if (SplashActivity.currentlyPlayingSong!=null){
@@ -94,7 +106,7 @@ public class GameOverActivity extends AppCompatActivity {
                 SplashActivity.currentlyPlayingSong.setLooping(true);
                 SplashActivity.currentlyPlayingSong.start();
             }
-        });
+        }));
 
         // This button navigates back to the main menu/splash activity and calls onDestroy(this)
         toMenu.setOnClickListener(v -> {
