@@ -8,9 +8,11 @@ import androidx.annotation.NonNull;
 
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AgeRestrictedTreatment;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.RequestConfiguration;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 
@@ -21,6 +23,10 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
  * so an ad on every game over would be unplayable. The pacing rules below are
  * deliberately conservative: a few free runs at the start of a session, then at
  * most one interstitial every few minutes.
+ *
+ * The game is rated Everyone and follows the Play Families policy, and it never
+ * asks anyone's age. So every player is treated as a child: no personalised ads,
+ * and only ads rated G. The manifest also strips the advertising ID permission.
  */
 public final class Ads {
 
@@ -47,6 +53,12 @@ public final class Ads {
         }
         initialised = true;
         Context app = context.getApplicationContext();
+        // Must come before initialize() so that no request goes out untagged.
+        MobileAds.setRequestConfiguration(
+                MobileAds.getRequestConfiguration().toBuilder()
+                        .setAgeRestrictedTreatment(AgeRestrictedTreatment.CHILD)
+                        .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+                        .build());
         MobileAds.initialize(app, initializationStatus -> {
         });
         preload(app);
