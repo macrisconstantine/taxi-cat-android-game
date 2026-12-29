@@ -290,6 +290,9 @@ public class GameView extends View {
         }
         if (shieldTimer > 0f) {
             shieldTimer -= dt;
+            if (shieldTimer <= 0f) {
+                shielded = false;
+            }
         }
         if (bannerTimer > 0f) {
             bannerTimer -= dt;

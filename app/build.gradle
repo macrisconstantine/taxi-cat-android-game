@@ -32,7 +32,6 @@ def admobId = { String key, String testId ->
     return value?.trim() ? value.trim() : testId
 }
 def admobAppId = admobId("admobAppId", "ca-app-pub-3940256099942544~3347511713")
-def admobInterstitialUnitId = admobId("admobInterstitialUnitId", "ca-app-pub-3940256099942544/1033173712")
 def admobBannerUnitId = admobId("admobBannerUnitId", "ca-app-pub-3940256099942544/6300978111")
 def usingTestAds = !admobPropertiesFile.exists() || admobAppId.startsWith("ca-app-pub-3940256099942544")
 
@@ -55,7 +54,6 @@ android {
         // The app ID goes into the manifest; the unit IDs are read from code,
         // so neither is ever written into a committed file.
         manifestPlaceholders = [admobAppId: admobAppId]
-        buildConfigField "String", "ADMOB_INTERSTITIAL_UNIT_ID", "\"${admobInterstitialUnitId}\""
         buildConfigField "String", "ADMOB_BANNER_UNIT_ID", "\"${admobBannerUnitId}\""
         buildConfigField "boolean", "USING_TEST_ADS", "${usingTestAds}"
     }

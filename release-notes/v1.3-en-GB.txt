@@ -7,4 +7,4 @@ NEW - Smarter traffic that swerves and speeds up.
 
 Plus a proper city street, a pause button and smoother movement.
 
-Taxi Cat now shows a few ads to support the game. They are child-friendly, never personalised, and never appear during a run.
+Taxi Cat now has one small, child-friendly banner on the high scores. No pop-ups, and nothing during a run.

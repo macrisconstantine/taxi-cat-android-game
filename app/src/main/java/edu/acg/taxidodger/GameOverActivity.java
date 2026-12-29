@@ -24,11 +24,6 @@ public class GameOverActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game_over);
 
-        // Reaching this screen means a run just ended - that is what the ad
-        // pacing counts.
-        Ads.init(this);
-        Ads.runFinished();
-
         // Relevant widgets and classes declared/initialized
         HighScores scores;
         Button playAgain = findViewById(R.id.play_again_button);
@@ -56,8 +51,10 @@ public class GameOverActivity extends AppCompatActivity {
             scores = new HighScores();
         }
 
-        // Adds the new score of the most recent session (if given a username)
-        if (userName != null) {
+        // Adds the new score of the most recent session (if given a username).
+        // Only on arrival: rotating the screen recreates it, and used to save
+        // the same run again each time.
+        if (userName != null && savedInstanceState == null) {
             scores.addScore(userName, score, date);
         }
 
@@ -79,7 +76,9 @@ public class GameOverActivity extends AppCompatActivity {
             // Shares some text with the high score
             String comboLine = bestCombo > 1 ? " with a best combo of x" + bestCombo : "";
             String textToShare = "I just got a score of " + score + comboLine + " in Taxi Cat!\n\n" +
-                    "Think you can beat that?\n\n\n\nbtw Constantine Macris made Taxi Cat...his GitHub is " +
+                    "Think you can beat that?\n" +
+                    "https://play.google.com/store/apps/details?id=edu.acg.taxidodger" +
+                    "\n\nbtw Constantine Macris made Taxi Cat...his GitHub is " +
                     "https://github.com/macrisconstantine";
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
@@ -90,14 +89,7 @@ public class GameOverActivity extends AppCompatActivity {
         });
 
         // This button restarts the game by creating a new game view and setting it as content view.
-        // Any interstitial goes here rather than on arrival at this screen, so the
-        // player reads their score first and the new run only starts once the ad
-        // is gone - never behind it.
-        playAgain.setOnClickListener(v -> Ads.showThen(this, () -> {
-            // The ad can be dismissed after the activity has gone away.
-            if (isFinishing() || isDestroyed()) {
-                return;
-            }
+        playAgain.setOnClickListener(v -> {
             GameView gameView = new GameView(this);
             setContentView(gameView);
             if (SplashActivity.currentlyPlayingSong!=null){
@@ -106,7 +98,7 @@ public class GameOverActivity extends AppCompatActivity {
                 SplashActivity.currentlyPlayingSong.setLooping(true);
                 SplashActivity.currentlyPlayingSong.start();
             }
-        }));
+        });
 
         // This button navigates back to the main menu/splash activity and calls onDestroy(this)
         toMenu.setOnClickListener(v -> {

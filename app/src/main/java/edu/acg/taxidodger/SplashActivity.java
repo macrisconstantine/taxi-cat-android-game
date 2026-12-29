@@ -29,8 +29,8 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        // Start the ads SDK from the menu so an interstitial is already loaded
-        // by the time the player has finished a few runs.
+        // Nothing is shown here. Starting the ads SDK takes a few seconds, and doing
+        // it from the menu means the high score banner is not late.
         Ads.init(this);
 
         // Find all necessary views in the layout
