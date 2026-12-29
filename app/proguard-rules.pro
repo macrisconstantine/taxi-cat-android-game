@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Gson reads the saved high scores back by looking at these classes at run time.
+# Without this, shrinking drops the "Score" from List<Score>, and the release
+# build crashes on the high score list. Debug builds are not shrunk, so they
+# never show it.
+-keepattributes Signature,*Annotation*
+-keep class edu.acg.taxidodger.HighScores { *; }
+-keep class edu.acg.taxidodger.HighScores$Score { *; }

@@ -64,6 +64,8 @@ public class GameView extends View {
     /** Collision boxes are smaller than the art - a pixel-tight dodger is no fun. */
     private static final float CAT_HITBOX = 0.70f;
     private static final float TAXI_HITBOX = 0.84f;
+    /** How far past a hit still counts as a near miss, in cat widths. */
+    private static final float NEAR_MISS_MARGIN = 0.5f;
 
     private static final int MAX_PARTICLES = 180;
 
@@ -316,7 +318,6 @@ public class GameView extends View {
     private void updateTaxis(float dt) {
         float catCenterY = catY + catHeight / 2f;
         float catCenterX = catX + catWidth / 2f;
-        float nearMissRange = catWidth * 1.15f;
 
         for (int i = 0; i < taxis.size(); i++) {
             Taxi taxi = taxis.get(i);
@@ -345,7 +346,7 @@ public class GameView extends View {
             if (!taxi.passedCat && taxi.centerY() > catCenterY) {
                 taxi.passedCat = true;
                 float gap = Math.abs(taxi.centerX() - catCenterX);
-                if (gap < nearMissRange) {
+                if (gap < nearMissRange(catWidth, taxi.getTaxiWidth())) {
                     registerNearMiss(taxi);
                 }
             }
@@ -356,6 +357,20 @@ public class GameView extends View {
                 taxi.assignType(district);
             }
         }
+    }
+
+    /**
+     * The widest gap between the cat's and a taxi's centres that scores a near
+     * miss. Measured from where the two would touch, because a fixed range left
+     * only a few pixels between a near miss and a crash.
+     */
+    static float nearMissRange(float catWidth, float taxiWidth) {
+        return touchingGap(catWidth, taxiWidth) + catWidth * NEAR_MISS_MARGIN;
+    }
+
+    /** The gap between centres at which the two collision boxes just touch. */
+    static float touchingGap(float catWidth, float taxiWidth) {
+        return (catWidth * CAT_HITBOX + taxiWidth * TAXI_HITBOX) / 2f;
     }
 
     private void registerNearMiss(Taxi taxi) {

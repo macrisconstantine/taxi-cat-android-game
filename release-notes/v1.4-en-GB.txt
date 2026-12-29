@@ -1,0 +1,2 @@
+Small update:
+- Added a link to the privacy policy on the High Scores screen.

@@ -175,7 +175,7 @@ public class SplashActivity extends AppCompatActivity {
 
             // If the user did not enter a name, set a default name
             if (userName.equals(""))
-                userName = "AnonymousCat69";
+                userName = getString(R.string.app_name);
 
             // Create a new GameView and set it as the content view
             GameView gameView = new GameView(this);

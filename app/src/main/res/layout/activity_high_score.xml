@@ -35,6 +35,21 @@
 
     </LinearLayout>
 
+    <!-- Google Play wants the policy inside the game too. Kept well away from the ad. -->
+    <TextView
+        android:id="@+id/privacy_link"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="center_horizontal"
+        android:gravity="center"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="?attr/selectableItemBackground"
+        android:fontFamily="@font/press_start"
+        android:text="@string/privacy_policy"
+        android:textColor="@color/white"
+        android:textSize="10sp" />
+
     <ListView
         android:id="@+id/high_scores_list"
         android:layout_width="match_parent"

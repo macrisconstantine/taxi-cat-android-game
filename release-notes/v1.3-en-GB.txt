@@ -5,6 +5,6 @@ NEW - Power-ups: shield, slow time, double score or an extra life.
 NEW - Six city districts that unlock as your score climbs.
 NEW - Smarter traffic that swerves and speeds up.
 
-Plus a proper city street, a pause button and smoother movement.
+Plus a city street, a pause button and smoother movement. Fixed a high scores crash.
 
 Taxi Cat now has one small, child-friendly banner on the high scores. No pop-ups, and nothing during a run.

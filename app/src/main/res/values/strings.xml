@@ -20,4 +20,6 @@
     <string name="share">share</string>
     <string name="x">X</string>
     <string name="menu_decorations">Menu Decorations</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/macrisconstantine/taxi-cat-android-game/blob/master/privacy-policy.md</string>
 </resources>

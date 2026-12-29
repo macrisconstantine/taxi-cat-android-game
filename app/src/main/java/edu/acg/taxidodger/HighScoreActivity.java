@@ -2,13 +2,16 @@ package edu.acg.taxidodger;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ListView;
+import android.widget.Toast;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
@@ -65,7 +68,19 @@ public class HighScoreActivity extends AppCompatActivity {
         Button esc = findViewById(R.id.back_list_button);
         esc.setOnClickListener(v -> finish());
 
+        findViewById(R.id.privacy_link).setOnClickListener(v -> openPrivacyPolicy());
+
         showBanner();
+    }
+
+    private void openPrivacyPolicy() {
+        String url = getString(R.string.privacy_policy_url);
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            // No browser on this device, so show the address instead.
+            Toast.makeText(this, url, Toast.LENGTH_LONG).show();
+        }
     }
 
     /**
